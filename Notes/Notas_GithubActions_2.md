@@ -401,6 +401,17 @@ jobs:
         run: gh run download 123456789 --name aplicacion
 ```
 
+|                  Operación                  |        Permiso de GITHUB_TOKEN        |
+|:-------------------------------------------:|:-------------------------------------:|
+| Subir un artifact con upload-artifact       | Ninguno                               |
+| Descargar un artifact de la misma ejecución | Ninguno                               |
+| Descargar un artifact de otra ejecución     | actions: read                         |
+| Listar artifacts mediante REST API          | actions: read                         |
+| Eliminar artifacts mediante REST API        | actions: write                        |
+| Clonar el repositorio con checkout          | contents: read                        |
+| Publicar paquetes en GitHub Packages        | packages: write                       |
+| Generar artifact attestations               | attestations: write e id-token: write |
+
 ## ``GITBUB_TOKEN``
 
 ````yaml
@@ -422,6 +433,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ````
 
+## API REST de Github permissions
+
+https://docs.github.com/en/rest/actions/permissions
+
 ## Tabla resumen
 
 |  Permiso |                               Descripción                              |
@@ -432,6 +447,7 @@ jobs:
 | Maintain | Gestionar el repositorio sin acceso a determinadas acciones sensibles. |
 | Admin    | Control administrativo completo sobre el repositorio.                  |
 | Owner    | Control sobre la organización, incluidos sus repositorios y miembros.  |
+
 
 #  Self hosted runners groups and labels
 
