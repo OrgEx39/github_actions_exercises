@@ -603,3 +603,7 @@ jobs:
 # API REST de Github para interactuar con flujos de trabajo
 
 https://docs.github.com/es/rest/actions/workflow
+
+# Versions
+
+To manage breaking changes in our GitHub Action, we are adopting Semantic Versioning (SemVer). This means when we introduce changes that are not backward-compatible, we release a new major version. For example, if the current version is v1.x.x and a breaking change is made, we will release v2.0.0. This ensures that existing workflows continue to function without disruption, as they will still reference the v1 tag unless explicitly updated. By tagging the new release with v2.0.0 and providing a v2 reference, teams can easily upgrade to the latest compatible version while maintaining clarity and control over their workflows. This approach minimizes risk and provides a clear upgrade path.
